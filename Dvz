@@ -1,0 +1,37 @@
+-- Script para Delta Executor
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+-- Función para obtener cofres secretos
+local function getSecretChests()
+    for _, chest in pairs(game.Workspace:GetDescendants()) do
+        if chest.Name == "SecretChest" then
+            -- Teleporta al jugador al cofre
+            LocalPlayer.Character.HumanoidRootPart.CFrame = chest.CFrame
+            wait(0.1)
+            -- Interactúa con el cofre
+            fireproximityprompt(chest.ProximityPrompt)
+        end
+    end
+end
+
+-- Crea el botón
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = game.CoreGui
+local Button = Instance.new("TextButton")
+Button.Size = UDim2.new(0, 200, 0, 50)
+Button.Position = UDim2.new(0.5, -100, 0.1, 0)
+Button.Text = "Obtener Cofres Secretos"
+Button.Parent = ScreenGui
+
+-- Conecta el botón a la función
+Button.MouseButton1Click:Connect(getSecretChests)
+
+
+
+
+
+
+
+
+
